@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Connect Wallet – Web3 Main</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --g0:#070d1a;
+  --g1:#0b1326;
+  --g2:#111e38;
+  --accent:#00e87a;
+  --accent2:#00c466;
+  --blue:#1a7dff;
+  --text:#f0f4ff;
+  --muted:#8898b8;
+  --border:rgba(255,255,255,.07);
+  --card:rgba(255,255,255,.03);
+  --r:14px;
+  --danger:#f87171;
+  --success:#00e87a;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--g0);color:var(--text);
+  line-height:1.6;overflow-x:hidden;
+}
+h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;line-height:1.15}
+p{color:var(--muted);font-size:.95rem}
+
+body::before{
+  content:'';position:fixed;inset:0;
+  background:
+    radial-gradient(ellipse 600px 500px at 90% 10%,rgba(0,232,122,.07) 0%,transparent 70%),
+    radial-gradient(ellipse 500px 500px at -5% 50%,rgba(26,125,255,.06) 0%,transparent 70%);
+  pointer-events:none;z-index:0;
+}
+body>*{position:relative;z-index:1}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:rgba(7,13,26,.8);backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+  padding:0 24px;height:68px;display:flex;align-items:center;
+}
+.nav-inner{max-width:1200px;width:100%;margin:0 auto;display:flex;align-items:center;gap:32px}
+.logo{font-family:'Space Grotesk',sans-serif;font-size:1.35rem;font-weight:700;color:var(--accent);text-decoration:none;flex-shrink:0}
+.logo span{color:var(--text)}
+.nav-links{display:flex;gap:28px;list-style:none;margin:0 auto}
+.nav-links a{font-family:'Space Grotesk',sans-serif;font-size:.82rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--accent)}
+.nav-btns{display:flex;gap:10px;align-items:center;flex-shrink:0}
+.btn-ghost{padding:8px 18px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text);font-family:'Space Grotesk',sans-serif;font-size:.85rem;font-weight:600;text-decoration:none;cursor:pointer;transition:border-color .2s,color .2s}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btn-accent{padding:9px 20px;border-radius:8px;background:var(--accent);color:#050d15;font-family:'Space Grotesk',sans-serif;font-size:.85rem;font-weight:700;text-decoration:none;cursor:pointer;border:none;transition:background .2s;display:inline-flex;align-items:center;gap:6px}
+.btn-accent:hover{background:var(--accent2)}
+
+@media(max-width:860px){.nav-links{display:none}.nav-btns .btn-ghost{display:none}}
+
+/* ── PAGE ── */
+.page{padding:110px 24px 80px;max-width:900px;margin:0 auto}
+
+/* ── HEADER ── */
+.page-header{text-align:center;margin-bottom:44px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:7px;
+  font-family:'Space Grotesk',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--accent);background:rgba(0,232,122,.08);border:1px solid rgba(0,232,122,.18);
+  border-radius:100px;padding:4px 14px;margin-bottom:18px;
+}
+.page-header h1{font-size:clamp(2rem,5vw,3rem);font-weight:700;margin-bottom:12px}
+.page-header h1 span{background:linear-gradient(135deg,var(--accent),#00c4ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.page-header p{font-size:.95rem;max-width:420px;margin:0 auto;line-height:1.7}
+
+/* ── SEARCH ── */
+.search-wrap{position:relative;max-width:500px;margin:0 auto 36px}
+.search-icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.search-input{
+  width:100%;background:rgba(255,255,255,.04);border:1px solid var(--border);
+  border-radius:12px;padding:13px 16px 13px 48px;
+  font-family:'Inter',sans-serif;font-size:.95rem;color:var(--text);outline:none;
+  transition:border-color .22s,box-shadow .22s;
+}
+.search-input::placeholder{color:var(--muted)}
+.search-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,232,122,.08)}
+
+/* ── LABELS ── */
+.grid-label{
+  font-family:'Space Grotesk',sans-serif;font-size:.72rem;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;
+}
+
+/* ── FEATURED GRID ── */
+.featured-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:32px;
+}
+@media(max-width:640px){.featured-grid{grid-template-columns:repeat(2,1fr)}}
+
+.wallet-tile{
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  padding:24px 14px;
+  background:var(--card);border:1px solid var(--border);border-radius:16px;
+  cursor:pointer;text-align:center;
+  transition:border-color .25s,transform .25s,box-shadow .25s;
+  position:relative;overflow:hidden;border:none;
+  color:inherit;font-family:inherit;
+}
+.wallet-tile::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent);
+  opacity:0;transition:opacity .25s;
+}
+.wallet-tile{border:1px solid var(--border)}
+.wallet-tile:hover{border-color:rgba(0,232,122,.3);transform:translateY(-5px);box-shadow:0 16px 40px rgba(0,232,122,.1)}
+.wallet-tile:hover::before{opacity:1}
+
+.wallet-img-wrap{
+  width:56px;height:56px;border-radius:14px;background:#fff;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+  flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,.2);
+}
+.wallet-img-wrap img{width:38px;height:38px;object-fit:contain}
+.wallet-name{font-family:'Space Grotesk',sans-serif;font-size:.82rem;font-weight:600;line-height:1.3}
+.wallet-badge{
+  font-family:'Space Grotesk',sans-serif;font-size:.62rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.07em;
+  color:var(--accent);background:rgba(0,232,122,.1);border-radius:100px;padding:2px 9px;
+}
+
+.divider{height:1px;background:var(--border);margin:26px 0 20px}
+
+/* ── ALL WALLETS GRID ── */
+.all-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:680px){.all-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:380px){.all-grid{grid-template-columns:1fr}}
+
+.wallet-row{
+  display:flex;align-items:center;gap:10px;
+  padding:11px 13px;
+  background:var(--card);border:1px solid var(--border);border-radius:10px;
+  cursor:pointer;transition:border-color .2s,background .2s;
+  border:1px solid var(--border);color:inherit;font-family:inherit;
+}
+.wallet-row:hover{border-color:rgba(26,125,255,.4);background:rgba(26,125,255,.04)}
+.row-img-wrap{width:32px;height:32px;border-radius:8px;background:#fff;flex-shrink:0;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.row-img-wrap img{width:24px;height:24px;object-fit:contain}
+.row-name{font-family:'Space Grotesk',sans-serif;font-size:.78rem;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.no-results{display:none;grid-column:1/-1;text-align:center;padding:48px 0;color:var(--muted)}
+.no-results p{font-size:.95rem}
+
+/* ── SECURITY BAR ── */
+.security-bar{
+  display:flex;align-items:flex-start;gap:14px;
+  background:rgba(0,232,122,.05);border:1px solid rgba(0,232,122,.18);
+  border-radius:14px;padding:18px 22px;margin-top:32px;
+  font-size:.875rem;color:var(--muted);line-height:1.65;
+}
+.security-bar strong{color:var(--text)}
+.security-icon{color:var(--accent);flex-shrink:0;margin-top:2px;font-size:1.1rem}
+
+/* ══════════════════════════════════════════
+   MODAL OVERLAY
+══════════════════════════════════════════ */
+.overlay{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,.7);backdrop-filter:blur(12px);
+  z-index:9999;align-items:center;justify-content:center;
+}
+.overlay.active{display:flex}
+
+/* ── CONNECTING MODAL ── */
+.connect-modal{
+  background:var(--g1);border:1px solid var(--border);border-radius:20px;
+  padding:40px 36px;text-align:center;
+  max-width:360px;width:90%;
+  animation:modal-in .3s cubic-bezier(.16,1,.3,1);
+}
+@keyframes modal-in{from{transform:scale(.9) translateY(16px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
+.modal-icon{width:72px;height:72px;border-radius:18px;background:#fff;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(0,0,0,.2);overflow:hidden}
+.modal-icon img{width:52px;height:52px;object-fit:contain}
+.connect-modal h3{font-family:'Space Grotesk',sans-serif;font-size:1.15rem;font-weight:700;margin-bottom:8px}
+.spinner{width:24px;height:24px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;margin:14px auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+.connect-modal p{font-size:.875rem;color:var(--muted);line-height:1.6;margin-bottom:24px}
+.modal-btns{display:flex;gap:10px}
+.btn-cancel{flex:1;padding:12px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text);font-family:'Space Grotesk',sans-serif;font-weight:600;cursor:pointer;transition:border-color .2s}
+.btn-cancel:hover{border-color:var(--accent)}
+.btn-confirm{flex:1;padding:12px;border-radius:8px;border:none;background:var(--accent);color:#050d15;font-family:'Space Grotesk',sans-serif;font-weight:700;cursor:pointer;transition:background .2s}
+.btn-confirm:hover{background:var(--accent2)}
+
+/* ── DETAILS MODAL ── */
+.details-modal{
+  background:var(--g1);border:1px solid var(--border);border-radius:20px;
+  padding:36px 32px;max-width:480px;width:92%;
+  animation:modal-in .3s cubic-bezier(.16,1,.3,1);
+  max-height:90vh;overflow-y:auto;
+}
+.details-modal h2{font-family:'Space Grotesk',sans-serif;font-size:1.3rem;font-weight:700;margin-bottom:6px}
+.details-modal .subtitle{font-size:.875rem;color:var(--muted);margin-bottom:24px;line-height:1.6}
+
+.form-alert{
+  display:none;align-items:flex-start;gap:10px;
+  background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.22);
+  border-radius:10px;padding:13px 15px;margin-bottom:18px;
+}
+.form-alert.show{display:flex}
+.form-alert.success{background:rgba(0,232,122,.08);border-color:rgba(0,232,122,.22)}
+.form-alert p{font-size:.82rem;color:var(--danger);line-height:1.5}
+.form-alert.success p{color:var(--success)}
+
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-family:'Space Grotesk',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.input-wrap{position:relative}
+.input-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:.9rem;pointer-events:none}
+.form-input{
+  width:100%;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:10px;
+  padding:12px 16px 12px 42px;font-family:'Inter',sans-serif;font-size:.875rem;color:var(--text);
+  outline:none;transition:border-color .2s;
+}
+.form-input::placeholder{color:var(--muted)}
+.form-input:focus{border-color:var(--accent)}
+.form-input.error{border-color:var(--danger)!important}
+.input-wrap.valid .form-input{border-color:var(--success)}
+.valid-tick{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--success);font-size:.85rem;display:none}
+.input-wrap.valid .valid-tick{display:block}
+textarea.form-input{resize:vertical;min-height:90px;padding-top:12px}
+.input-wrap .input-icon.top{top:16px;transform:none}
+.field-error{display:block;font-size:.75rem;color:var(--danger);margin-top:4px;min-height:16px}
+
+.proceed-btn{
+  width:100%;display:flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--accent);color:#050d15;
+  font-family:'Space Grotesk',sans-serif;font-size:.95rem;font-weight:700;
+  padding:13px;border-radius:10px;border:none;cursor:pointer;
+  transition:background .25s,transform .2s;
+}
+.proceed-btn:hover:not(:disabled){background:var(--accent2);transform:translateY(-1px)}
+.proceed-btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.modal-footer{display:flex;gap:10px;margin-top:20px}
+.modal-footer .btn-cancel2{
+  padding:13px 20px;border-radius:10px;border:1px solid var(--border);
+  background:transparent;color:var(--text);
+  font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.9rem;cursor:pointer;
+  transition:border-color .2s;flex-shrink:0;
+}
+.modal-footer .btn-cancel2:hover{border-color:var(--accent)}
+.modal-footer .proceed-btn{flex:1}
+
+/* ── SUCCESS MODAL ── */
+.success-modal{
+  background:var(--g1);border:1px solid var(--border);border-radius:20px;
+  padding:40px 36px;max-width:420px;width:90%;text-align:center;
+  animation:modal-in .3s cubic-bezier(.16,1,.3,1);
+}
+.success-icon{
+  width:64px;height:64px;border-radius:50%;background:rgba(0,232,122,.1);
+  display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:1.8rem;
+}
+.uid-row{
+  display:flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:10px;
+  padding:12px 14px;margin:18px 0 24px;text-align:left;
+}
+.uid-text{flex:1;font-family:monospace;font-size:.78rem;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.copy-btn{background:var(--accent);border:none;color:#050d15;padding:7px 12px;border-radius:7px;cursor:pointer;font-family:'Space Grotesk',sans-serif;font-size:.75rem;font-weight:700;flex-shrink:0;transition:background .2s}
+.copy-btn:hover{background:var(--accent2)}
+
+/* SVG fallback avatars embedded */
+.avatar-svg{width:38px;height:38px;border-radius:6px}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="index.html">Web3 <span>Main</span></a>
+    <ul class="nav-links">
+      <li><a href="connect-wallet.html?staking=">Staking</a></li>
+      <li><a href="connect-wallet.html?farming=">Farming</a></li>
+      <li><a href="connect-wallet.html?crypto=">Crypto</a></li>
+      <li><a href="connect-wallet.html?defi=">DeFi</a></li>
+      <li><a href="connect-wallet.html?web3=">Web3</a></li>
+      <li><a href="connect-wallet.html?nft=">NFT</a></li>
+    </ul>
+    <div class="nav-btns">
+      <a class="btn-ghost" href="#">Login</a>
+      <a class="btn-ghost" href="#">Register</a>
+      <a class="btn-accent" href="connect-wallet.html">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+        Connect Wallet
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── PAGE ── -->
+<div class="page">
+
+  <div class="page-header">
+    <div class="eyebrow">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Secure Connection
+    </div>
+    <h1>Choose your <span>wallet</span></h1>
+    <p>Connect your preferred wallet to access Web3 Main and start securing your digital assets.</p>
+  </div>
+
+  <!-- Search -->
+  <div class="search-wrap">
+    <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input id="walletSearch" class="search-input" type="text" placeholder="Search wallets…" autocomplete="off"/>
+  </div>
+
+  <!-- Featured -->
+  <div class="grid-label" id="featuredLabel">Popular Wallets</div>
+  <div class="featured-grid" id="featuredGrid"></div>
+
+  <div class="divider" id="featuredDivider"></div>
+
+  <!-- All -->
+  <div class="grid-label" id="allLabel">All Wallets</div>
+  <div class="all-grid" id="allGrid">
+    <div class="no-results" id="noResults">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" style="margin:0 auto 10px;display:block;opacity:.4"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <p>No wallets found for "<strong id="noResultsQ"></strong>"</p>
+    </div>
+  </div>
+
+  <div class="security-bar">
+    <span class="security-icon">🔒</span>
+    <span><strong>Your keys always stay yours.</strong> Web3 Main never stores private keys or seed phrases. Connections are secured end-to-end — we only read your public address to enable platform features.</span>
+  </div>
+
+</div>
+
+<!-- MODAL 1: Connecting -->
+<div class="overlay" id="connectOverlay">
+  <div class="connect-modal">
+    <div class="modal-icon"><img id="modalImg" src="" alt=""/></div>
+    <h3 id="modalTitle">Connecting…</h3>
+    <div class="spinner"></div>
+    <p>Open <strong id="modalWalletName"></strong> and confirm the connection request. Make sure your wallet app is unlocked.</p>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeConnect()">Cancel</button>
+      <button class="btn-confirm" onclick="openDetails()">Continue →</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 2: Details form -->
+<div class="overlay" id="detailsOverlay">
+  <div class="details-modal">
+    <h2>Complete Your Connection</h2>
+    <p class="subtitle">Enter your details to finish linking <strong id="chosenName">your wallet</strong> to Web3 Main.</p>
+
+    <div class="form-alert" id="formAlert">
+      <span style="font-size:.9rem;flex-shrink:0">⚠</span>
+      <p id="formAlertText"></p>
+    </div>
+
+    <form id="walletForm" novalidate>
+      <input type="hidden" id="hiddenWallet" name="wallet_name" value=""/>
+      <!-- Name -->
+      <div class="form-group">
+        <label>Full Name</label>
+        <div class="input-wrap" id="wrapName">
+          <span class="input-icon">👤</span>
+          <input class="form-input" type="text" id="fName" name="name" placeholder="John Doe" required/>
+          <span class="valid-tick">✓</span>
+        </div>
+        <span class="field-error" id="errName"></span>
+      </div>
+      <!-- Email -->
+      <div class="form-group">
+        <label>Email Address</label>
+        <div class="input-wrap" id="wrapEmail">
+          <span class="input-icon">✉</span>
+          <input class="form-input" type="email" id="fEmail" name="email" placeholder="john@example.com" required/>
+          <span class="valid-tick">✓</span>
+        </div>
+        <span class="field-error" id="errEmail"></span>
+      </div>
+      <!-- Public address -->
+      <div class="form-group">
+        <label>Public Wallet Address</label>
+        <div class="input-wrap" id="wrapAddr">
+          <span class="input-icon top">🔗</span>
+          <textarea class="form-input" id="fAddr" name="public_address" placeholder="0x… or your wallet's public address" required></textarea>
+          <span class="valid-tick" style="top:14px;transform:none">✓</span>
+        </div>
+        <span class="field-error" id="errAddr"></span>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-cancel2" onclick="closeDetails()">Cancel</button>
+        <button type="submit" class="proceed-btn" id="proceedBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          Proceed
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL 3: Success -->
+<div class="overlay" id="successOverlay">
+  <div class="success-modal">
+    <div class="success-icon">✅</div>
+    <h2 style="font-family:'Space Grotesk',sans-serif;font-size:1.3rem;margin-bottom:8px">Wallet Connected!</h2>
+    <p style="font-size:.875rem;line-height:1.65">Save this reference ID — you may need it for support or to verify your connection later.</p>
+    <div class="uid-row">
+      <span class="uid-text" id="uidText"></span>
+      <button class="copy-btn" id="copyBtn" onclick="copyUid()">Copy</button>
+    </div>
+    <button class="proceed-btn" onclick="closeSuccess()">Done</button>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════
+   WALLET DATA
+══════════════════════════════════════════ */
+var wallets = [
+  // featured
+  { name:'MetaMask',      color:'#F6851B', letter:'M', featured:true  },
+  { name:'Trust Wallet',  color:'#3375BB', letter:'T', featured:true  },
+  { name:'Coinbase Wallet',color:'#2C5FF6',letter:'C', featured:true  },
+  { name:'SafePal',       color:'#4A21EF', letter:'S', featured:true  },
+  { name:'Phantom',       color:'#AB9FF2', letter:'P', featured:true  },
+  { name:'Rainbow',       color:'#174299', letter:'R', featured:true  },
+  { name:'Ledger Live',   color:'#000000', letter:'L', featured:true  },
+  { name:'WalletConnect', color:'#3B99FC', letter:'W', featured:true  },
+  // all
+  { name:'Argent',        color:'#FF875B', letter:'A', featured:false },
+  { name:'BitGet',        color:'#001F29', letter:'B', featured:false },
+  { name:'Coin98',        color:'#CDA146', letter:'C', featured:false },
+  { name:'OKX Wallet',    color:'#000000', letter:'O', featured:false },
+  { name:'Rabby Wallet',  color:'#8697FF', letter:'R', featured:false },
+  { name:'Zerion',        color:'#2962EF', letter:'Z', featured:false },
+  { name:'OneKey',        color:'#44D62C', letter:'O', featured:false },
+  { name:'Frontier',      color:'#CC703C', letter:'F', featured:false },
+  { name:'imToken',       color:'#0CAAFF', letter:'I', featured:false },
+  { name:'Token Pocket',  color:'#2980FE', letter:'T', featured:false },
+  { name:'Taho',          color:'#D08E39', letter:'T', featured:false },
+  { name:'Gnosis Safe',   color:'#12FF80', letter:'G', featured:false },
+  { name:'Atomic Wallet', color:'#2563EB', letter:'A', featured:false },
+  { name:'Exodus',        color:'#08C576', letter:'E', featured:false },
+  { name:'Math Wallet',   color:'#E63C2F', letter:'M', featured:false },
+  { name:'BitPay',        color:'#2D9CDB', letter:'B', featured:false },
+  { name:'Coinomi',       color:'#1B5CE4', letter:'C', featured:false },
+  { name:'Trezor',        color:'#1D9E74', letter:'T', featured:false },
+  { name:'Alpha Wallet',  color:'#E91E63', letter:'A', featured:false },
+  { name:'Unstoppable',   color:'#4C47F7', letter:'U', featured:false },
+  { name:'Keplr',         color:'#6741D9', letter:'K', featured:false },
+  { name:'Cosmostation',  color:'#E51D44', letter:'C', featured:false },
+  { name:'Loopring',      color:'#1C60FF', letter:'L', featured:false },
+  { name:'Tangem',        color:'#222222', letter:'T', featured:false },
+  { name:'Ownbit',        color:'#F7931A', letter:'O', featured:false },
+  { name:'D\'CENT',       color:'#0052CC', letter:'D', featured:false },
+  { name:'Pillar',        color:'#FF4A4A', letter:'P', featured:false },
+  { name:'Tokenary',      color:'#00D1FF', letter:'T', featured:false },
+  { name:'Maiar',         color:'#23F7DD', letter:'M', featured:false },
+  { name:'Vision',        color:'#7B2FFF', letter:'V', featured:false },
+  { name:'Nash',          color:'#00E599', letter:'N', featured:false },
+  { name:'xPortal',       color:'#23F7DD', letter:'X', featured:false },
+];
+
+/* Build SVG avatar */
+function makeAvatar(letter, color, size) {
+  var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'">'
+    + '<rect width="'+size+'" height="'+size+'" rx="'+(size*0.2)+'" fill="'+color+'"/>'
+    + '<text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#fff" font-family="Space Grotesk,sans-serif" font-size="'+(size*0.5)+'" font-weight="700">'+letter+'</text>'
+    + '</svg>';
+  return 'data:image/svg+xml;base64,' + btoa(svg);
+}
+
+/* Build featured tiles */
+var featuredGrid = document.getElementById('featuredGrid');
+var allGrid = document.getElementById('allGrid');
+var noResults = document.getElementById('noResults');
+
+wallets.forEach(function(w) {
+  var imgSrc = makeAvatar(w.letter, w.color, 80);
+
+  if (w.featured) {
+    var btn = document.createElement('button');
+    btn.className = 'wallet-tile';
+    btn.setAttribute('data-name', w.name.toLowerCase());
+    btn.setAttribute('data-label', w.name);
+    btn.innerHTML =
+      '<div class="wallet-img-wrap"><img src="'+imgSrc+'" alt="'+w.name+'"/></div>'
+      +'<div class="wallet-name">'+w.name+'</div>'
+      +'<div class="wallet-badge">Popular</div>';
+    btn.onclick = function(){ openConnect(w.name, imgSrc); };
+    featuredGrid.appendChild(btn);
+  } else {
+    var btn2 = document.createElement('button');
+    btn2.className = 'wallet-row';
+    btn2.setAttribute('data-name', w.name.toLowerCase());
+    btn2.setAttribute('data-label', w.name);
+    btn2.innerHTML =
+      '<div class="row-img-wrap"><img src="'+makeAvatar(w.letter, w.color, 50)+'" alt="'+w.name+'"/></div>'
+      +'<div class="row-name">'+w.name+'</div>';
+    btn2.onclick = function(){ openConnect(w.name, makeAvatar(w.letter, w.color, 80)); };
+    allGrid.insertBefore(btn2, noResults);
+  }
+});
+
+/* ── Search ── */
+document.getElementById('walletSearch').addEventListener('input', function(){
+  var q = this.value.trim().toLowerCase();
+  var vis = 0;
+
+  var tiles = featuredGrid.querySelectorAll('.wallet-tile');
+  var matchF = 0;
+  tiles.forEach(function(t){
+    var m = !q || t.getAttribute('data-name').includes(q);
+    t.style.display = m ? '' : 'none';
+    if(m) matchF++;
+  });
+  featuredGrid.style.display = matchF ? '' : 'none';
+  document.getElementById('featuredLabel').style.display = matchF ? '' : 'none';
+  document.getElementById('featuredDivider').style.display = matchF ? '' : 'none';
+  vis += matchF;
+
+  var rows = allGrid.querySelectorAll('.wallet-row');
+  var matchA = 0;
+  rows.forEach(function(r){
+    var m = !q || r.getAttribute('data-name').includes(q);
+    r.style.display = m ? '' : 'none';
+    if(m) matchA++;
+  });
+  document.getElementById('allLabel').style.display = matchA ? '' : 'none';
+  vis += matchA;
+
+  noResults.style.display = vis === 0 ? 'block' : 'none';
+  if(vis === 0) document.getElementById('noResultsQ').textContent = q;
+});
+
+/* ══════════════════════════════════════════
+   MODAL 1
+══════════════════════════════════════════ */
+var _walletName = '';
+var _walletImg  = '';
+
+function openConnect(name, img) {
+  _walletName = name;
+  _walletImg  = img;
+  document.getElementById('modalImg').src        = img;
+  document.getElementById('modalTitle').textContent = 'Connecting to ' + name;
+  document.getElementById('modalWalletName').textContent = name;
+  document.getElementById('connectOverlay').classList.add('active');
+}
+function closeConnect() {
+  document.getElementById('connectOverlay').classList.remove('active');
+}
+
+/* ══════════════════════════════════════════
+   MODAL 2
+══════════════════════════════════════════ */
+function openDetails() {
+  document.getElementById('connectOverlay').classList.remove('active');
+  document.getElementById('chosenName').textContent = _walletName;
+  document.getElementById('hiddenWallet').value = _walletName;
+  clearForm();
+  document.getElementById('detailsOverlay').classList.add('active');
+}
+function closeDetails() {
+  document.getElementById('detailsOverlay').classList.remove('active');
+}
+
+/* Click outside to close */
+['connectOverlay','detailsOverlay','successOverlay'].forEach(function(id){
+  document.getElementById(id).addEventListener('click', function(e){
+    if(e.target === this) this.classList.remove('active');
+  });
+});
+
+/* ── Validation ── */
+var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function validate(id, wrapId, errId, check) {
+  var el   = document.getElementById(id);
+  var wrap = document.getElementById(wrapId);
+  var err  = document.getElementById(errId);
+  var msg  = check(el.value);
+  if (msg) {
+    el.classList.add('error');
+    wrap.classList.remove('valid');
+    err.textContent = msg;
+    return false;
+  }
+  el.classList.remove('error');
+  wrap.classList.add('valid');
+  err.textContent = '';
+  return true;
+}
+
+function clearForm() {
+  ['fName','fEmail','fAddr'].forEach(function(id){ document.getElementById(id).value=''; document.getElementById(id).classList.remove('error'); });
+  ['wrapName','wrapEmail','wrapAddr'].forEach(function(id){ document.getElementById(id).classList.remove('valid'); });
+  ['errName','errEmail','errAddr'].forEach(function(id){ document.getElementById(id).textContent=''; });
+  hideAlert();
+}
+
+function showAlert(msg, ok) {
+  var a = document.getElementById('formAlert');
+  document.getElementById('formAlertText').textContent = msg;
+  a.classList.add('show');
+  a.classList.toggle('success', !!ok);
+}
+function hideAlert() {
+  var a = document.getElementById('formAlert');
+  a.classList.remove('show','success');
+}
+
+/* Live blur validation */
+document.getElementById('fName').addEventListener('blur', function(){
+  validate('fName','wrapName','errName',function(v){ return v.trim().length<2?'Name is required.':null; });
+});
+document.getElementById('fEmail').addEventListener('blur', function(){
+  validate('fEmail','wrapEmail','errEmail',function(v){ return !EMAIL_RE.test(v.trim())?'Enter a valid email address.':null; });
+});
+document.getElementById('fAddr').addEventListener('blur', function(){
+  validate('fAddr','wrapAddr','errAddr',function(v){
+    var t=v.trim();
+    if(!t) return 'Public address is required.';
+    if(t.length<10) return 'Address looks too short.';
+    if(/\s/.test(t)) return 'Address must not contain spaces.';
+    return null;
+  });
+});
+
+/* Submit */
+document.getElementById('walletForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  hideAlert();
+
+  var ok = true;
+  if(!validate('fName','wrapName','errName',function(v){ return v.trim().length<2?'Name is required.':null; })) ok=false;
+  if(!validate('fEmail','wrapEmail','errEmail',function(v){ return !EMAIL_RE.test(v.trim())?'Enter a valid email.':null; })) ok=false;
+  if(!validate('fAddr','wrapAddr','errAddr',function(v){
+    var t=v.trim();
+    if(!t) return 'Public address is required.';
+    if(t.length<10) return 'Address looks too short.';
+    if(/\s/.test(t)) return 'Address must not contain spaces.';
+    return null;
+  })) ok=false;
+
+  if(!ok){ showAlert('Please fix the highlighted fields.'); return; }
+
+  var btn = document.getElementById('proceedBtn');
+  btn.disabled = true;
+  btn.textContent = 'Connecting…';
+
+  /* Simulate async submit (replace with real fetch if you have a backend) */
+  setTimeout(function(){
+    btn.disabled = false;
+    btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Proceed';
+    var uid = 'W3V-' + Math.random().toString(36).substring(2,10).toUpperCase() + '-' + Date.now().toString(36).toUpperCase();
+    closeDetails();
+    openSuccess(uid);
+  }, 1800);
+});
+
+/* ══════════════════════════════════════════
+   MODAL 3
+══════════════════════════════════════════ */
+function openSuccess(uid) {
+  document.getElementById('uidText').textContent = uid;
+  document.getElementById('successOverlay').classList.add('active');
+}
+function closeSuccess() {
+  document.getElementById('successOverlay').classList.remove('active');
+}
+function copyUid() {
+  var t = document.getElementById('uidText').textContent;
+  navigator.clipboard.writeText(t).then(function(){
+    var b = document.getElementById('copyBtn');
+    b.textContent = 'Copied!';
+    setTimeout(function(){ b.textContent='Copy'; }, 1600);
+  });
+}
+</script>
+</body>
+</html>

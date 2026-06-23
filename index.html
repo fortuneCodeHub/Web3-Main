@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Web3 Main – Encrypt, Back Up & Secure Your Assets</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════════════════════════════
+   TOKENS
+═══════════════════════════════════════════ */
+:root{
+  --g0:#070d1a;
+  --g1:#0b1326;
+  --g2:#111e38;
+  --g3:#182844;
+  --accent:#00e87a;
+  --accent2:#00c466;
+  --blue:#1a7dff;
+  --blue2:#0f5fcc;
+  --text:#f0f4ff;
+  --muted:#8898b8;
+  --border:rgba(255,255,255,.07);
+  --card:rgba(255,255,255,.03);
+  --r:14px;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--g0);
+  color:var(--text);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+/* ── Typography ── */
+h1,h2,h3,h4,h5{font-family:'Space Grotesk',sans-serif;line-height:1.15}
+h1{font-size:clamp(2.4rem,6vw,4.2rem);font-weight:700}
+h2{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700}
+h3{font-size:1.2rem;font-weight:600}
+p{color:var(--muted);font-size:.95rem}
+
+.accent{color:var(--accent)}
+.blue{color:var(--blue)}
+
+/* ── Layout ── */
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+section{padding:96px 0}
+
+/* ── Gradient mesh bg ── */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background:
+    radial-gradient(ellipse 700px 500px at 80% -10%,rgba(0,232,122,.08) 0%,transparent 70%),
+    radial-gradient(ellipse 600px 600px at -10% 40%,rgba(26,125,255,.07) 0%,transparent 70%),
+    radial-gradient(ellipse 400px 400px at 50% 100%,rgba(0,232,122,.05) 0%,transparent 70%);
+  pointer-events:none;z-index:0;
+}
+body>*{position:relative;z-index:1}
+
+/* ══════════════════════════════════════════
+   NAV
+══════════════════════════════════════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;
+  z-index:1000;
+  background:rgba(7,13,26,.75);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+  padding:0 24px;
+  height:68px;
+  display:flex;align-items:center;
+}
+.nav-inner{
+  max-width:1200px;width:100%;margin:0 auto;
+  display:flex;align-items:center;gap:32px;
+}
+.logo{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:1.35rem;font-weight:700;
+  color:var(--accent);
+  text-decoration:none;
+  flex-shrink:0;
+  letter-spacing:-.01em;
+}
+.logo span{color:var(--text)}
+.nav-links{
+  display:flex;gap:28px;list-style:none;
+  margin:0 auto;
+}
+.nav-links a{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:.82rem;font-weight:600;
+  letter-spacing:.06em;text-transform:uppercase;
+  color:var(--muted);text-decoration:none;
+  transition:color .2s;
+}
+.nav-links a:hover{color:var(--accent)}
+.nav-btns{display:flex;gap:10px;align-items:center;flex-shrink:0}
+.btn-ghost{
+  padding:8px 18px;border-radius:8px;
+  border:1px solid var(--border);
+  background:transparent;color:var(--text);
+  font-family:'Space Grotesk',sans-serif;font-size:.85rem;font-weight:600;
+  text-decoration:none;cursor:pointer;
+  transition:border-color .2s,color .2s;
+}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btn-accent{
+  padding:9px 20px;border-radius:8px;
+  background:var(--accent);color:#050d15;
+  font-family:'Space Grotesk',sans-serif;font-size:.85rem;font-weight:700;
+  text-decoration:none;cursor:pointer;border:none;
+  transition:background .2s,transform .15s;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.btn-accent:hover{background:var(--accent2);transform:translateY(-1px)}
+
+/* hamburger */
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px;transition:.3s}
+.nav-mobile{display:none}
+
+@media(max-width:860px){
+  .nav-links,.nav-btns{display:none}
+  .hamburger{display:flex}
+  .nav-mobile.open{
+    display:flex;flex-direction:column;gap:0;
+    position:fixed;top:68px;left:0;right:0;bottom:0;
+    background:rgba(7,13,26,.97);
+    padding:32px 24px;
+    z-index:999;
+  }
+  .nav-mobile a{
+    display:block;padding:16px 0;
+    font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:600;
+    color:var(--text);text-decoration:none;
+    border-bottom:1px solid var(--border);
+  }
+  .nav-mobile .btn-accent{margin-top:24px;text-align:center;justify-content:center}
+}
+
+/* ══════════════════════════════════════════
+   HERO
+══════════════════════════════════════════ */
+.hero{
+  min-height:100vh;
+  display:flex;align-items:center;
+  padding-top:68px;
+  overflow:hidden;
+}
+.hero-inner{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:60px;align-items:center;
+  width:100%;max-width:1200px;margin:0 auto;padding:0 24px;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(0,232,122,.1);
+  border:1px solid rgba(0,232,122,.25);
+  border-radius:100px;
+  padding:5px 14px;
+  font-family:'Space Grotesk',sans-serif;font-size:.75rem;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--accent);
+  margin-bottom:22px;
+}
+.hero-badge .dot{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--accent);
+  box-shadow:0 0 0 3px rgba(0,232,122,.25);
+  animation:pulse 2s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(0,232,122,.25)}50%{box-shadow:0 0 0 6px rgba(0,232,122,.05)}}
+
+.hero-title{margin-bottom:20px}
+.hero-title em{
+  font-style:normal;
+  background:linear-gradient(135deg,var(--accent),#00c4ff);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-desc{font-size:1.05rem;color:var(--muted);margin-bottom:36px;max-width:480px;line-height:1.7}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn-outline{
+  padding:13px 26px;border-radius:10px;
+  border:1.5px solid rgba(255,255,255,.18);
+  background:transparent;color:var(--text);
+  font-family:'Space Grotesk',sans-serif;font-size:.95rem;font-weight:600;
+  text-decoration:none;cursor:pointer;
+  transition:border-color .2s,background .2s;
+}
+.btn-outline:hover{border-color:var(--text);background:rgba(255,255,255,.05)}
+.btn-primary{
+  padding:13px 28px;border-radius:10px;
+  background:var(--accent);color:#050d15;
+  font-family:'Space Grotesk',sans-serif;font-size:.95rem;font-weight:700;
+  text-decoration:none;cursor:pointer;border:none;
+  transition:background .2s,transform .15s,box-shadow .2s;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.btn-primary:hover{background:var(--accent2);transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,232,122,.3)}
+
+/* hero stats */
+.hero-stats{
+  display:flex;gap:32px;margin-top:44px;
+  flex-wrap:wrap;
+}
+.stat-item{}
+.stat-num{
+  font-family:'Space Grotesk',sans-serif;font-size:1.9rem;font-weight:700;
+  color:var(--accent);line-height:1;margin-bottom:4px;
+}
+.stat-label{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+
+/* hero visual */
+.hero-visual{position:relative;display:flex;justify-content:center;align-items:center}
+.orb-main{
+  width:340px;height:340px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,rgba(0,232,122,.18),rgba(26,125,255,.12) 50%,transparent 75%);
+  border:1px solid rgba(0,232,122,.15);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+  animation:float 6s ease-in-out infinite;
+}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+
+.orb-ring{
+  position:absolute;
+  border-radius:50%;
+  border:1px solid rgba(0,232,122,.08);
+}
+.orb-ring:nth-child(1){width:440px;height:440px;animation:spin 20s linear infinite}
+.orb-ring:nth-child(2){width:560px;height:560px;animation:spin 35s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.orb-inner{
+  width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle at 40% 40%,#0b3320,#06111f);
+  border:1px solid rgba(0,232,122,.2);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 80px rgba(0,232,122,.15),inset 0 0 40px rgba(0,232,122,.05);
+}
+.orb-icon{font-size:3.5rem;filter:drop-shadow(0 0 20px rgba(0,232,122,.6))}
+
+/* floating cards on the orb */
+.float-card{
+  position:absolute;
+  background:rgba(11,19,38,.85);
+  backdrop-filter:blur(12px);
+  border:1px solid rgba(0,232,122,.15);
+  border-radius:12px;
+  padding:10px 14px;
+  font-family:'Space Grotesk',sans-serif;
+  white-space:nowrap;
+}
+.fc1{top:10%;right:-20px;animation:float2 5s 0s ease-in-out infinite}
+.fc2{bottom:15%;left:-30px;animation:float2 5s 1.5s ease-in-out infinite}
+.fc3{top:55%;right:-40px;animation:float2 5s 0.8s ease-in-out infinite}
+@keyframes float2{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.fc-label{font-size:.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.fc-value{font-size:.88rem;font-weight:700;color:var(--accent)}
+
+/* ══════════════════════════════════════════
+   FEATURES
+══════════════════════════════════════════ */
+.section-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'Space Grotesk',sans-serif;font-size:.72rem;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;
+  color:var(--accent);
+  background:rgba(0,232,122,.08);
+  border:1px solid rgba(0,232,122,.18);
+  border-radius:100px;padding:4px 14px;
+  margin-bottom:16px;
+}
+.section-title{margin-bottom:14px}
+.section-sub{max-width:540px;font-size:.95rem;line-height:1.75}
+
+.features-intro{text-align:center;margin-bottom:64px}
+.features-intro .section-sub{margin:0 auto}
+
+.features-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+@media(max-width:900px){.features-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.features-grid{grid-template-columns:1fr}}
+
+.feat-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:32px 28px;
+  transition:border-color .3s,transform .3s,box-shadow .3s;
+  position:relative;overflow:hidden;
+}
+.feat-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent);
+  opacity:0;transition:opacity .3s;
+}
+.feat-card:hover{
+  border-color:rgba(0,232,122,.25);
+  transform:translateY(-6px);
+  box-shadow:0 20px 60px rgba(0,232,122,.08);
+}
+.feat-card:hover::before{opacity:1}
+
+.feat-icon{
+  width:52px;height:52px;border-radius:12px;
+  background:rgba(0,232,122,.1);
+  border:1px solid rgba(0,232,122,.2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;margin-bottom:18px;
+}
+.feat-card h3{font-size:1.05rem;margin-bottom:10px}
+.feat-card p{font-size:.875rem}
+
+/* ══════════════════════════════════════════
+   SERVICES
+══════════════════════════════════════════ */
+.services{background:rgba(255,255,255,.015)}
+.services-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px;gap:20px;flex-wrap:wrap}
+
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+}
+@media(max-width:1000px){.services-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.services-grid{grid-template-columns:1fr}}
+
+.svc-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:28px 22px;
+  transition:border-color .25s,background .25s,transform .25s;
+  cursor:pointer;
+  text-decoration:none;display:block;
+}
+.svc-card:hover{
+  border-color:rgba(26,125,255,.35);
+  background:rgba(26,125,255,.05);
+  transform:translateY(-4px);
+}
+.svc-emoji{font-size:1.8rem;margin-bottom:16px;display:block}
+.svc-card h3{font-size:.95rem;margin-bottom:8px;color:var(--text)}
+.svc-card p{font-size:.8rem;margin-bottom:16px}
+.svc-link{
+  font-family:'Space Grotesk',sans-serif;font-size:.78rem;font-weight:600;
+  color:var(--blue);text-decoration:none;
+  display:inline-flex;align-items:center;gap:5px;
+  transition:gap .2s;
+}
+.svc-card:hover .svc-link{gap:9px}
+
+/* ══════════════════════════════════════════
+   HOW IT WORKS
+══════════════════════════════════════════ */
+.steps-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+  position:relative;
+}
+.steps-grid::after{
+  content:'';position:absolute;top:40px;left:calc(12.5%);right:calc(12.5%);
+  height:1px;background:linear-gradient(90deg,transparent,var(--accent),var(--accent),transparent);
+  z-index:0;
+}
+@media(max-width:860px){
+  .steps-grid{grid-template-columns:1fr 1fr;gap:24px}
+  .steps-grid::after{display:none}
+}
+@media(max-width:480px){.steps-grid{grid-template-columns:1fr}}
+
+.step{text-align:center;padding:0 16px;position:relative;z-index:1}
+.step-num{
+  width:60px;height:60px;border-radius:50%;
+  background:var(--g1);
+  border:2px solid rgba(0,232,122,.35);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:700;
+  color:var(--accent);
+  margin:0 auto 20px;
+  position:relative;z-index:1;
+  transition:background .25s,border-color .25s,box-shadow .25s;
+}
+.step:hover .step-num{
+  background:rgba(0,232,122,.12);
+  border-color:var(--accent);
+  box-shadow:0 0 0 6px rgba(0,232,122,.08);
+}
+.step h3{font-size:.95rem;margin-bottom:8px}
+.step p{font-size:.82rem}
+
+/* ══════════════════════════════════════════
+   SECURITY SECTION
+══════════════════════════════════════════ */
+.security-wrap{
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;
+}
+@media(max-width:800px){.security-wrap{grid-template-columns:1fr;gap:48px}}
+
+.security-visual{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:20px;padding:40px;
+  display:flex;flex-direction:column;gap:20px;
+}
+.sec-row{
+  display:flex;align-items:center;gap:14px;
+  background:rgba(255,255,255,.03);
+  border:1px solid var(--border);
+  border-radius:10px;padding:14px 16px;
+  transition:border-color .2s;
+}
+.sec-row:hover{border-color:rgba(0,232,122,.2)}
+.sec-row-icon{
+  width:38px;height:38px;border-radius:9px;
+  background:rgba(0,232,122,.1);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;flex-shrink:0;
+}
+.sec-row-text h4{font-family:'Space Grotesk',sans-serif;font-size:.88rem;font-weight:600;margin-bottom:2px}
+.sec-row-text p{font-size:.78rem;margin:0}
+.security-content{}
+
+/* ══════════════════════════════════════════
+   FAQ
+══════════════════════════════════════════ */
+.faq-list{display:flex;flex-direction:column;gap:12px;max-width:760px;margin:48px auto 0}
+.faq-item{
+  background:var(--card);border:1px solid var(--border);border-radius:12px;
+  overflow:hidden;
+}
+.faq-q{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:20px 24px;cursor:pointer;
+  font-family:'Space Grotesk',sans-serif;font-size:.95rem;font-weight:600;
+  user-select:none;transition:color .2s;
+  gap:12px;
+}
+.faq-q:hover{color:var(--accent)}
+.faq-icon{
+  width:24px;height:24px;border-radius:50%;
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;font-size:.9rem;
+  transition:transform .3s,border-color .2s;
+}
+.faq-item.open .faq-icon{transform:rotate(45deg);border-color:var(--accent)}
+.faq-a{
+  max-height:0;overflow:hidden;
+  transition:max-height .35s ease,padding .3s;
+  padding:0 24px;
+  font-size:.875rem;color:var(--muted);line-height:1.7;
+}
+.faq-item.open .faq-a{max-height:300px;padding:0 24px 20px}
+
+/* ══════════════════════════════════════════
+   TRUST BAR
+══════════════════════════════════════════ */
+.trust{text-align:center;padding:72px 0}
+.trust h2{margin-bottom:48px}
+
+.ticker-wrap{overflow:hidden;position:relative}
+.ticker-wrap::before,.ticker-wrap::after{
+  content:'';position:absolute;top:0;bottom:0;width:80px;z-index:2;
+}
+.ticker-wrap::before{left:0;background:linear-gradient(90deg,var(--g0),transparent)}
+.ticker-wrap::after{right:0;background:linear-gradient(-90deg,var(--g0),transparent)}
+
+.ticker{
+  display:flex;gap:48px;
+  animation:ticker 22s linear infinite;
+  width:max-content;
+}
+.ticker:hover{animation-play-state:paused}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+.ticker-item{
+  display:flex;align-items:center;gap:10px;
+  font-family:'Space Grotesk',sans-serif;font-size:.9rem;font-weight:600;
+  color:var(--muted);white-space:nowrap;
+  transition:color .2s;
+  padding:10px 20px;
+  border:1px solid transparent;border-radius:8px;
+  cursor:default;
+  transition:.2s;
+}
+.ticker-item:hover{color:var(--text);border-color:var(--border);background:var(--card)}
+
+/* ══════════════════════════════════════════
+   CTA BANNER
+══════════════════════════════════════════ */
+.cta-banner{
+  margin:0 24px 96px;
+  background:linear-gradient(135deg,rgba(0,232,122,.12) 0%,rgba(26,125,255,.1) 100%);
+  border:1px solid rgba(0,232,122,.2);
+  border-radius:24px;
+  padding:72px 48px;
+  text-align:center;
+  max-width:1200px;
+  margin-left:auto;margin-right:auto;
+  position:relative;overflow:hidden;
+}
+.cta-banner::before{
+  content:'';position:absolute;top:-100px;left:50%;transform:translateX(-50%);
+  width:400px;height:400px;
+  background:radial-gradient(circle,rgba(0,232,122,.12),transparent 70%);
+  pointer-events:none;
+}
+.cta-banner h2{margin-bottom:16px}
+.cta-banner p{max-width:480px;margin:0 auto 32px}
+.cta-banner-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* ══════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════ */
+footer{
+  border-top:1px solid var(--border);
+  padding:64px 24px 40px;
+}
+.footer-inner{
+  max-width:1200px;margin:0 auto;
+  display:grid;grid-template-columns:1.4fr 1fr 1fr 1.5fr;gap:48px;
+}
+@media(max-width:860px){.footer-inner{grid-template-columns:1fr 1fr;gap:40px}}
+@media(max-width:480px){.footer-inner{grid-template-columns:1fr}}
+
+.footer-brand p{font-size:.85rem;margin-top:12px;max-width:220px;line-height:1.7}
+.footer-col h4{
+  font-family:'Space Grotesk',sans-serif;font-size:.75rem;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  margin-bottom:16px;
+}
+.footer-links{list-style:none}
+.footer-links li{margin-bottom:10px}
+.footer-links a{
+  font-size:.875rem;color:var(--muted);text-decoration:none;
+  transition:color .2s;
+}
+.footer-links a:hover{color:var(--accent)}
+
+.newsletter-form{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.newsletter-input{
+  flex:1;min-width:180px;
+  background:rgba(255,255,255,.05);
+  border:1px solid var(--border);border-radius:8px;
+  padding:11px 14px;color:var(--text);
+  font-family:'Inter',sans-serif;font-size:.875rem;outline:none;
+  transition:border-color .2s;
+}
+.newsletter-input::placeholder{color:var(--muted)}
+.newsletter-input:focus{border-color:var(--accent)}
+
+.footer-bottom{
+  max-width:1200px;margin:48px auto 0;
+  border-top:1px solid var(--border);padding-top:24px;
+  display:flex;justify-content:space-between;align-items:center;
+  gap:16px;flex-wrap:wrap;
+  font-size:.8rem;color:var(--muted);
+}
+
+/* ══════════════════════════════════════════
+   SCROLL ANIMATIONS
+══════════════════════════════════════════ */
+.reveal{
+  opacity:0;transform:translateY(28px);
+  transition:opacity .65s ease,transform .65s ease;
+}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+.reveal-delay-4{transition-delay:.4s}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ───── NAV ───── -->
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="index.html">Web3 <span>Main</span></a>
+    <ul class="nav-links">
+      <li><a href="connect-wallet.html?staking=">Staking</a></li>
+      <li><a href="connect-wallet.html?farming=">Farming</a></li>
+      <li><a href="connect-wallet.html?crypto=">Crypto</a></li>
+      <li><a href="connect-wallet.html?defi=">DeFi</a></li>
+      <li><a href="connect-wallet.html?web3=">Web3</a></li>
+      <li><a href="connect-wallet.html?nft=">NFT</a></li>
+    </ul>
+    <div class="nav-btns">
+      <a class="btn-ghost" href="#">Login</a>
+      <a class="btn-ghost" href="#">Register</a>
+      <a class="btn-accent" href="connect-wallet.html">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><circle cx="12" cy="14" r="1"/></svg>
+        Connect Wallet
+      </a>
+    </div>
+    <div class="hamburger" id="ham" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+<div class="nav-mobile" id="navMobile">
+  <a href="connect-wallet.html?staking=">Staking</a>
+  <a href="connect-wallet.html?farming=">Farming</a>
+  <a href="connect-wallet.html?crypto=">Crypto</a>
+  <a href="connect-wallet.html?defi=">DeFi</a>
+  <a href="connect-wallet.html?web3=">Web3</a>
+  <a href="connect-wallet.html?nft=">NFT</a>
+  <a href="#">Login</a>
+  <a href="#">Register</a>
+  <a class="btn-accent" href="connect-wallet.html">Connect Wallet</a>
+</div>
+
+<!-- ───── HERO ───── -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <div class="hero-badge"><span class="dot"></span>Secured by Web3</div>
+      <h1 class="hero-title">Gateway to Encrypt, back up, and <em>secure your assets</em></h1>
+      <p class="hero-desc">The easiest, safest, and fastest way to secure & back up your crypto assets. Trusted by 30 million investors worldwide.</p>
+      <div class="hero-cta">
+        <a class="btn-primary" href="connect-wallet.html">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+          Connect Wallet
+        </a>
+        <a class="btn-outline" href="#features">Explore Now</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">63+</div>
+          <div class="stat-label">Countries Covered</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">30M</div>
+          <div class="stat-label">Global Investors</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">700+</div>
+          <div class="stat-label">Secured Wallets</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">$1.36B</div>
+          <div class="stat-label">Secured Volume</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="orb-ring"></div>
+      <div class="orb-ring"></div>
+      <div class="orb-main">
+        <div class="orb-inner">
+          <span class="orb-icon">₿</span>
+        </div>
+        <!-- floating cards -->
+        <div class="float-card fc1">
+          <div class="fc-label">BTC Price</div>
+          <div class="fc-value">$67,420</div>
+        </div>
+        <div class="float-card fc2">
+          <div class="fc-label">Wallets Secured</div>
+          <div class="fc-value">700+ 🔒</div>
+        </div>
+        <div class="float-card fc3">
+          <div class="fc-label">Portfolio</div>
+          <div class="fc-value">+18.4%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───── FEATURES ───── -->
+<section id="features">
+  <div class="container">
+    <div class="features-intro reveal">
+      <div class="section-eyebrow">What We Solve</div>
+      <h2 class="section-title">Find & Secure <span class="accent">crypto</span> Now!</h2>
+      <p class="section-sub">Our comprehensive cybersecurity platform, driven by artificial intelligence, not only safeguards your organization but also your digital assets.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feat-card reveal">
+        <div class="feat-icon">🔗</div>
+        <h3>Connect to Dapps</h3>
+        <p>Connect decentralized apps to mobile wallets and enable full DAPP functionality with a single tap.</p>
+      </div>
+      <div class="feat-card reveal reveal-delay-1">
+        <div class="feat-icon">💸</div>
+        <h3>Missing Funds</h3>
+        <p>Lost access to funds or missing transactions? Our AI-powered recovery tools find and restore your assets.</p>
+      </div>
+      <div class="feat-card reveal reveal-delay-2">
+        <div class="feat-icon">⚡</div>
+        <h3>High Fee Optimizer</h3>
+        <p>Transaction fees too high? Our smart routing finds the cheapest, fastest path for every transaction.</p>
+      </div>
+      <div class="feat-card reveal reveal-delay-3">
+        <div class="feat-icon">🕐</div>
+        <h3>24/7 Support</h3>
+        <p>Count on us for round-the-clock support. Expert help whenever you need it, day or night.</p>
+      </div>
+      <div class="feat-card reveal reveal-delay-1">
+        <div class="feat-icon">🛡️</div>
+        <h3>Trusted & Secure</h3>
+        <p>Your assets. On your terms. At your fingertips. Military-grade encryption secures everything.</p>
+      </div>
+      <div class="feat-card reveal reveal-delay-2">
+        <div class="feat-icon">🌐</div>
+        <h3>Explore Web3</h3>
+        <p>The easiest, safest, and fastest way to secure & backup your crypto assets in the Web3 ecosystem.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───── SERVICES ───── -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="services-header reveal">
+      <div>
+        <div class="section-eyebrow">Explore Web3</div>
+        <h2 class="section-title">Powerful <span class="accent">Tools</span> for Every Trader</h2>
+      </div>
+      <a class="btn-outline" href="connect-wallet.html">View All →</a>
+    </div>
+    <div class="services-grid">
+      <a class="svc-card reveal" href="connect-wallet.html?crypto=">
+        <span class="svc-emoji">📈</span>
+        <h3>Spot Trading</h3>
+        <p>Trade crypto with our comprehensive set of powerful tools to maximize your profits.</p>
+        <span class="svc-link">View Details →</span>
+      </a>
+      <a class="svc-card reveal reveal-delay-1" href="connect-wallet.html?defi=">
+        <span class="svc-emoji">⚖️</span>
+        <h3>Margin Trading</h3>
+        <p>Borrow, trade, and repay. Leverage your assets with advanced margin trading.</p>
+        <span class="svc-link">View Details →</span>
+      </a>
+      <a class="svc-card reveal reveal-delay-2" href="connect-wallet.html?crypto=">
+        <span class="svc-emoji">🔮</span>
+        <h3>Crypto Derivatives</h3>
+        <p>We are the best crypto exchange for trading crypto futures and derivatives.</p>
+        <span class="svc-link">View Details →</span>
+      </a>
+      <a class="svc-card reveal reveal-delay-3" href="connect-wallet.html?staking=">
+        <span class="svc-emoji">💎</span>
+        <h3>Web3Earn</h3>
+        <p>Invest and earn steady income with the help of a professional asset manager.</p>
+        <span class="svc-link">View Details →</span>
+      </a>
+      <a class="svc-card reveal" href="connect-wallet.html?crypto=">
+        <span class="svc-emoji">💰</span>
+        <h3>Buy Crypto</h3>
+        <p>Purchase crypto quickly and easily on our popular, industry-leading platform.</p>
+        <span class="svc-link">View Details →</span>
+      </a>
+      <a class="svc-card reveal reveal-delay-1" href="connect-wallet.html?web3=">
+        <span class="svc-emoji">🚀</span>
+        <h3>Advanced Trading</h3>
+        <p>Borrow, trade, and repay. Leverage your assets with next-level trading tools.</p>
+        <span class="svc-link">View Details →</span>
+      </a>
+      <a class="svc-card reveal reveal-delay-2" href="connect-wallet.html?nft=">
+        <span class="svc-emoji">🎨</span>
+        <h3>NFT Trading</h3>
+        <p>Discover, buy, and sell unique digital assets in our curated NFT marketplace.</p>
+        <span class="svc-link">View Details →</span>
+      </a>
+      <a class="svc-card reveal reveal-delay-3" href="connect-wallet.html?web3=">
+        <span class="svc-emoji">🛸</span>
+        <h3>Launchpad</h3>
+        <p>Get early access to promising new crypto projects and tokens before they launch.</p>
+        <span class="svc-link">View Details →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ───── HOW IT WORKS ───── -->
+<section id="how">
+  <div class="container">
+    <div class="features-intro reveal">
+      <div class="section-eyebrow">How To Get Started</div>
+      <h2 class="section-title">4 steps to <span class="accent">secure</span> your wallet</h2>
+      <p class="section-sub">Getting started takes under two minutes. Follow these steps to protect your crypto for good.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <h3>Connect Wallet</h3>
+        <p>Click the Connect Wallet button and choose your provider from the list.</p>
+      </div>
+      <div class="step reveal reveal-delay-1">
+        <div class="step-num">02</div>
+        <h3>Select Wallet</h3>
+        <p>Choose your preferred wallet to back up and click connect to proceed.</p>
+      </div>
+      <div class="step reveal reveal-delay-2">
+        <div class="step-num">03</div>
+        <h3>Backup Your Wallet</h3>
+        <p>Securely back up your seed phrase, recovery phrase, or mnemonic phrase.</p>
+      </div>
+      <div class="step reveal reveal-delay-3">
+        <div class="step-num">04</div>
+        <h3>Start Your Journey</h3>
+        <p>A safe wallet backup lets you recover your assets in case of device loss.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───── SECURITY ───── -->
+<section style="background:rgba(255,255,255,.015)">
+  <div class="container">
+    <div class="security-wrap">
+      <div class="security-visual reveal">
+        <div class="sec-row">
+          <div class="sec-row-icon">🔐</div>
+          <div class="sec-row-text">
+            <h4>End-to-End Encryption</h4>
+            <p>All data is encrypted in transit and at rest with AES-256.</p>
+          </div>
+        </div>
+        <div class="sec-row">
+          <div class="sec-row-icon">🗝️</div>
+          <div class="sec-row-text">
+            <h4>Self-Custody Keys</h4>
+            <p>Your private keys never leave your device — ever.</p>
+          </div>
+        </div>
+        <div class="sec-row">
+          <div class="sec-row-icon">⛓️</div>
+          <div class="sec-row-text">
+            <h4>On-Chain Verification</h4>
+            <p>Every action is verified directly on the blockchain.</p>
+          </div>
+        </div>
+        <div class="sec-row">
+          <div class="sec-row-icon">🌍</div>
+          <div class="sec-row-text">
+            <h4>Multi-Chain Support</h4>
+            <p>Works with Ethereum, BNB Chain, Solana, Polygon, and more.</p>
+          </div>
+        </div>
+      </div>
+      <div class="security-content reveal reveal-delay-2">
+        <div class="section-eyebrow">Security First</div>
+        <h2 class="section-title">How does wallet backup & recovery <span class="accent">work?</span></h2>
+        <p style="margin-bottom:16px">Crypto wallets work by holding cryptographic keys that prove you control assets on a blockchain. Whenever you interact with your assets, your private key acts as a digital signature.</p>
+        <p style="margin-bottom:32px">Web3 Main encrypts and backs up that key in a zero-knowledge vault — meaning only you can access it, even if our servers were ever compromised.</p>
+        <a class="btn-primary" href="connect-wallet.html">Connect Wallet →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───── FAQ ───── -->
+<section id="faq">
+  <div class="container">
+    <div class="features-intro reveal">
+      <div class="section-eyebrow">FAQ</div>
+      <h2 class="section-title">Your questions <span class="accent">answered</span></h2>
+      <p class="section-sub">Let's do our best to answer your most frequently asked questions.</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">How can I secure my wallet?<span class="faq-icon">+</span></div>
+        <div class="faq-a">Connect your wallet to Web3 Main, generate a secure backup, and store your recovery phrase offline in a safe location. Never share your seed phrase with anyone, and enable 2FA wherever possible.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">How do I back up a crypto wallet?<span class="faq-icon">+</span></div>
+        <div class="faq-a">Your wallet backup may also be referred to as a recovery seed, seed phrase, BIP-39 seed phrase, mnemonic, or recovery phrase. Use Web3 Main to encrypt and securely store this phrase so you can always recover access to your funds.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">How do I keep my Bitcoin wallet safe?<span class="faq-icon">+</span></div>
+        <div class="faq-a">Use a hardware wallet or a non-custodial wallet, never store large amounts on exchanges, keep your software updated, use strong unique passwords, and back up your seed phrase using Web3 Main's encrypted vault.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">How do I trust a safe wallet?<span class="faq-icon">+</span></div>
+        <div class="faq-a">Look for wallets that are open-source and audited by reputable security firms. Web3 Main works with all major audited wallets including MetaMask, Ledger, Trust Wallet, and Coinbase Wallet to ensure your safety.</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:40px">
+      <p style="margin-bottom:16px">Still have questions? Can't find the answer you're looking for?</p>
+      <a class="btn-primary" href="connect-wallet.html">Chat with us →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ───── TRUSTED BY ───── -->
+<section class="trust">
+  <div class="container">
+    <h2 class="reveal">Trusted <span class="accent">by</span></h2>
+  </div>
+  <div class="ticker-wrap" style="margin-top:32px">
+    <div class="ticker" id="ticker">
+      <div class="ticker-item">📦 Dropbox</div>
+      <div class="ticker-item">🦊 GitLab</div>
+      <div class="ticker-item">🎵 Krisp</div>
+      <div class="ticker-item">🌿 Lattice</div>
+      <div class="ticker-item">📅 monday.com</div>
+      <div class="ticker-item">📊 Pingdom</div>
+      <div class="ticker-item">🔷 Pendo</div>
+      <div class="ticker-item">📋 Jotform</div>
+      <div class="ticker-item">🧩 Prismic</div>
+      <div class="ticker-item">✉️ SendGrid</div>
+      <div class="ticker-item">📷 Unsplash</div>
+      <div class="ticker-item">🎙️ Voiceflow</div>
+      <!-- duplicated for seamless loop -->
+      <div class="ticker-item">📦 Dropbox</div>
+      <div class="ticker-item">🦊 GitLab</div>
+      <div class="ticker-item">🎵 Krisp</div>
+      <div class="ticker-item">🌿 Lattice</div>
+      <div class="ticker-item">📅 monday.com</div>
+      <div class="ticker-item">📊 Pingdom</div>
+      <div class="ticker-item">🔷 Pendo</div>
+      <div class="ticker-item">📋 Jotform</div>
+      <div class="ticker-item">🧩 Prismic</div>
+      <div class="ticker-item">✉️ SendGrid</div>
+      <div class="ticker-item">📷 Unsplash</div>
+      <div class="ticker-item">🎙️ Voiceflow</div>
+    </div>
+  </div>
+</section>
+
+<!-- ───── CTA BANNER ───── -->
+<div style="max-width:1200px;margin:0 auto;padding:0 24px 96px">
+  <div class="cta-banner reveal">
+    <div class="section-eyebrow" style="margin:0 auto 16px;display:inline-flex">Start Today</div>
+    <h2>Ready to <span class="accent">secure</span> your crypto?</h2>
+    <p>Join 30 million investors who trust Web3 Main to protect their digital assets 24/7.</p>
+    <div class="cta-banner-btns">
+      <a class="btn-primary" href="connect-wallet.html">Connect Wallet</a>
+      <a class="btn-outline" href="#how">Learn How It Works</a>
+    </div>
+  </div>
+</div>
+
+<!-- ───── FOOTER ───── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="logo" href="index.html">Web3 <span>Main</span></a>
+      <p>Your gateway to the world of Web3 trading. Buy, sell, and trade cryptocurrencies safely.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul class="footer-links">
+        <li><a href="connect-wallet.html?staking=">Staking</a></li>
+        <li><a href="connect-wallet.html?farming=">Farming</a></li>
+        <li><a href="connect-wallet.html?crypto=">Crypto</a></li>
+        <li><a href="connect-wallet.html?defi=">DeFi</a></li>
+        <li><a href="connect-wallet.html?web3=">Web3</a></li>
+        <li><a href="connect-wallet.html?nft=">NFT</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul class="footer-links">
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Security</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Support</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Newsletter</h4>
+      <p style="font-size:.83rem">Welcome to Web3 Main — your gateway to the world of Web3 trading!</p>
+      <form class="newsletter-form" onsubmit="return false">
+        <input class="newsletter-input" type="email" placeholder="Enter your email"/>
+        <button class="btn-accent" type="submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Web3 Main. All rights reserved.</span>
+    <span>Made with 🛡️ for the decentralized future</span>
+  </div>
+</footer>
+
+<script>
+/* Mobile menu */
+function toggleMenu(){
+  var m=document.getElementById('navMobile');
+  m.classList.toggle('open');
+}
+
+/* FAQ accordion */
+function toggleFaq(el){
+  var item=el.closest('.faq-item');
+  var wasOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(function(i){i.classList.remove('open')});
+  if(!wasOpen) item.classList.add('open');
+}
+
+/* Scroll reveal */
+var obs=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}
+  });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el)});
+
+/* Count-up animation for stats */
+function countUp(el,end,suffix,dur){
+  var start=0,step=dur/60,inc=end/60;
+  var t=setInterval(function(){
+    start+=inc;
+    if(start>=end){start=end;clearInterval(t);}
+    el.textContent=(start>=1000?Math.round(start/100)/10+'':Math.round(start))+suffix;
+  },step);
+}
+var statsObserver=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){
+      var nums=document.querySelectorAll('.stat-num');
+      var data=[
+        {val:63,suffix:'+'},
+        {val:30,suffix:'M'},
+        {val:700,suffix:'+'},
+        {val:1.36,suffix:'B'}
+      ];
+      nums.forEach(function(el,i){
+        if(data[i]){
+          if(i===3){
+            var n=0,inc=data[i].val/60;
+            var ti=setInterval(function(){n+=inc;if(n>=data[i].val){n=data[i].val;clearInterval(ti);}el.textContent='$'+(Math.round(n*100)/100).toFixed(2)+'B';},16);
+          } else countUp(el,data[i].val,data[i].suffix,1200);
+        }
+      });
+      statsObserver.disconnect();
+    }
+  });
+},{threshold:.5});
+var heroStats=document.querySelector('.hero-stats');
+if(heroStats) statsObserver.observe(heroStats);
+</script>
+</body>
+</html>
